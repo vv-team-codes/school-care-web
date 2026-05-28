@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | AHAVA Child Care Centre</title>
+  <meta name="description" content="Get in touch with AHAVA Child Care Centre in Narahenpita, Colombo, Sri Lanka. Schedule a visit or register your child.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: '#00AEEF',
+            brandPink: '#FF4FA3',
+            brandGreen: '#9AD94B',
+            brandCream: '#FFF9F2',
+            brandDark: '#1E293B',
+            brandLightPink: '#FFF0F6',
+            brandLightBlue: '#E6F7FF',
+            brandLightGreen: '#F6FFED',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            baloo: ['"Baloo 2"', 'sans-serif'],
+            nunito: ['Nunito', 'sans-serif'],
+          },
+          boxShadow: {
+            'playful': '0 10px 25px -5px rgba(255, 79, 163, 0.15), 0 8px 10px -6px rgba(0, 174, 239, 0.15)',
+            'playful-hover': '0 20px 35px -5px rgba(255, 79, 163, 0.25), 0 12px 20px -8px rgba(0, 174, 239, 0.25)',
+            'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.08)',
+          },
+          borderRadius: {
+            '4xl': '2.5rem',
+            '5xl': '3.5rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles -->
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF9F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF4FA3;
+      border-radius: 5px;
+      border: 2px solid #FFF9F2;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00AEEF;
+    }
+
+    /* Custom Cursor Trail Styles */
+    .custom-cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #FF4FA3;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      transition: width 0.2s, height 0.2s, border-color 0.2s;
+      mix-blend-mode: multiply;
+    }
+    .custom-cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: #00AEEF;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .cursor-bubble {
+      position: fixed;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      z-index: 9998;
+      animation: floatBubble 0.8s ease-out forwards;
+    }
+    @keyframes floatBubble {
+      0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate(-50%, -50%) translateY(-30px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Keyframe Animations */
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+    @keyframes float-medium {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(-3deg); }
+    }
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+    }
+
+    .animate-float-slow {
+      animation: float-slow 6s ease-in-out infinite;
+    }
+    .animate-float-medium {
+      animation: float-medium 4s ease-in-out infinite;
+    }
+    .animate-spin-slow {
+      animation: spin-slow 20s linear infinite;
+    }
+    .animate-pulse-soft {
+      animation: pulse-soft 3s ease-in-out infinite;
+    }
+
+    /* Wavy Divider SVG shapes */
+    .wavy-divider {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+  </style>
+</head>
+<body class="bg-brandCream font-nunito text-brandDark overflow-x-hidden">
+
+  <!-- ========================
+       LOADING SCREEN
+       ======================== -->
+  <div id="loadingScreen" class="fixed inset-0 bg-brandCream z-[99999] flex flex-col items-center justify-center">
+    <div class="relative w-36 h-36 flex items-center justify-center mb-4">
+      <div class="absolute inset-0 rounded-full border-4 border-dashed border-brandPink animate-spin-slow"></div>
+      <img src="logo.jpg" alt="AHAVA Logo" class="w-24 h-24 rounded-full object-cover shadow-lg transform scale-95 animate-pulse-soft">
+    </div>
+    <p class="font-baloo font-extrabold text-xl text-brandDark">Loading AHAVA Universe...</p>
+    <div class="h-1.5 w-40 bg-brandDark/10 rounded-full overflow-hidden mt-4">
+      <div class="h-full bg-brandBlue rounded-full transition-all duration-75" style="width: 0%" id="loadingProgress"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Custom Cursor (Hidden on Touch Devices) -->
+  <div id="customCursor" class="custom-cursor hidden md:block"></div>
+  <div id="customCursorDot" class="custom-cursor-dot hidden md:block"></div>
+
+  <!-- Progress Indicator Balloon -->
+  <div id="progressContainer" class="fixed right-4 md:right-8 top-1/4 h-1/2 w-8 z-40 hidden sm:flex flex-col items-center pointer-events-none">
+    <div class="h-full w-1 bg-brandBlue/20 rounded-full relative">
+      <div id="progressBar" class="absolute top-0 left-0 w-full bg-brandBlue rounded-full transition-all duration-75" style="height: 0%"></div>
+      <!-- Hot Air Balloon Icon -->
+      <div id="progressBalloon" class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-14 transition-all duration-75" style="top: 0%">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" class="w-full h-full drop-shadow-md">
+          <path d="M32,2 C16,2 8,15 8,28 C8,42 22,50 32,56 C42,50 56,42 56,28 C56,15 48,2 32,2 Z" fill="#FF4FA3" />
+          <path d="M32,2 C24,2 18,15 18,28 C18,40 26,49 32,56 C38,49 46,40 46,28 C46,15 40,2 32,2 Z" fill="#00AEEF" />
+          <path d="M32,2 C28,2 26,15 26,28 C26,38 30,46 32,56 C34,46 38,38 38,28 C38,15 36,2 32,2 Z" fill="#9AD94B" />
+          <line x1="24" y1="53" x2="26" y2="64" stroke="#1E293B" stroke-width="2" />
+          <line x1="40" y1="53" x2="38" y2="64" stroke="#1E293B" stroke-width="2" />
+          <rect x="25" y="64" width="14" height="10" rx="2" fill="#D97706" stroke="#1E293B" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Widget -->
+  <a href="https://wa.me/94770000000" target="_blank" class="fixed bottom-6 left-6 z-50 group flex items-center bg-emerald-500 text-white px-4 py-3 rounded-full shadow-lg hover:bg-emerald-600 transition-all duration-300 transform hover:scale-105">
+    <div class="relative w-6 h-6 flex items-center justify-center mr-2">
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.638 1.977 14.174 1.053 11.999 1.053 6.562 1.053 2.137 5.424 2.133 10.856c-.001 1.737.457 3.432 1.328 4.931L2.435 21.36l5.77-1.512c1.472.8 3.125 1.22 4.814 1.222h.001zm10.74-7.447c-.29-.145-1.71-.845-1.973-.94-.265-.097-.457-.145-.65.145-.19.29-.738.94-.903 1.13-.167.19-.332.215-.623.07-2.9-.145-4.83-1.085-6.7-4.22-.3-.513.3-.476.85-1.59.083-.166.04-.31-.02-.455-.06-.145-.457-1.1-.627-1.51-.162-.39-.33-.336-.457-.342-.12-.006-.258-.007-.396-.007-.138 0-.36.052-.55.258-.19.206-.724.708-.724 1.725s.74 2.002.84 2.14c.1.137 1.457 2.224 3.53 3.122 1.636.708 2.247.79 3.05.71.74-.075 1.71-.698 1.95-1.373.24-.675.24-1.253.17-1.373-.07-.12-.26-.19-.55-.335z"/>
+      </svg>
+      <span class="absolute -top-3 -right-3 flex h-4 w-4">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-4 w-4 bg-brandPink text-[9px] items-center justify-center font-bold">1</span>
+      </span>
+    </div>
+    <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out font-poppins text-sm font-semibold whitespace-nowrap">Chat with us</span>
+  </a>
+
+  <!-- Sticky Glass Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-4 sm:px-6 lg:px-8 py-4 transition-all duration-300">
+    <div class="max-w-7xl mx-auto bg-white/70 backdrop-blur-md rounded-full border border-white/50 px-4 sm:px-8 py-3 flex items-center justify-between shadow-glass">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full overflow-hidden shadow-md transform group-hover:rotate-12 transition-transform duration-300">
+          <img src="logo.jpg" alt="AHAVA Logo" class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col">
+          <span class="font-baloo font-extrabold text-lg sm:text-2xl text-brandDark tracking-tight leading-none group-hover:text-brandBlue transition-colors duration-300">AHAVA</span>
+          <span class="font-poppins font-semibold text-[9px] sm:text-[11px] tracking-wider text-brandPink leading-tight uppercase">Child Care Centre</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <div class="hidden lg:flex items-center gap-8 font-poppins font-medium text-sm text-brandDark">
+        <a href="index.html" class="relative hover:text-brandBlue transition-colors duration-300 py-1 group">
+          Home
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandBlue transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="index.html#about" class="relative hover:text-brandBlue transition-colors duration-300 py-1 group">
+          Our Story
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandBlue transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="programs.html" class="relative hover:text-brandPink transition-colors duration-300 py-1 group">
+          Programs
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="programs.html#adventure" class="relative hover:text-brandGreen transition-colors duration-300 py-1 group">
+          Daily Roadmap
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandGreen transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="index.html#trust" class="relative hover:text-brandBlue transition-colors duration-300 py-1 group">
+          Why AHAVA
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandBlue transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="programs.html#gallery" class="relative hover:text-brandPink transition-colors duration-300 py-1 group">
+          Gallery
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="contact.html" class="relative hover:text-brandGreen text-brandGreen transition-colors duration-300 py-1 group">
+          Contact
+          <span class="absolute bottom-0 left-0 w-full h-0.5 bg-brandGreen"></span>
+        </a>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="hidden sm:flex items-center gap-4">
+        <a href="contact.html" class="px-5 py-2.5 rounded-full border-2 border-brandPink/30 hover:border-brandPink text-brandPink font-poppins font-semibold text-xs transition-all duration-300 hover:scale-105">
+          Schedule Visit
+        </a>
+        <a href="contact.html" class="px-6 py-2.5 rounded-full bg-brandBlue hover:bg-brandBlue/90 text-white font-poppins font-semibold text-xs shadow-playful hover:shadow-playful-hover transition-all duration-300 hover:scale-105">
+          Enroll Now
+        </a>
+      </div>
+
+      <!-- Mobile Menu Trigger -->
+      <button id="mobileMenuBtn" class="lg:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-brandCream transition-colors duration-300">
+        <i data-lucide="menu" class="w-6 h-6 text-brandDark"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-lg rounded-3xl p-6 shadow-xl border border-white/40 flex flex-col gap-4 z-40 transform translate-y-[-10px] opacity-0 transition-all duration-300">
+      <div class="flex items-center gap-3 mb-4 pb-4 border-b border-brandDark/5">
+        <img src="logo.jpg" alt="AHAVA Logo" class="w-10 h-10 rounded-full object-cover">
+        <span class="font-baloo font-bold text-lg text-brandDark">AHAVA Centre</span>
+      </div>
+      <a href="index.html" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandBlue">Home</a>
+      <a href="index.html#about" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandBlue">Our Story</a>
+      <a href="programs.html" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandPink">Programs</a>
+      <a href="programs.html#adventure" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandGreen">Daily Roadmap</a>
+      <a href="index.html#trust" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandBlue">Why AHAVA</a>
+      <a href="programs.html#gallery" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandPink">Gallery</a>
+      <a href="contact.html" class="mobile-link py-2 font-baloo font-bold text-lg text-brandGreen">Contact</a>
+      <div class="h-px bg-brandDark/10 my-2"></div>
+      <div class="flex flex-col gap-3">
+        <a href="contact.html" class="mobile-link w-full py-3 rounded-full text-center border-2 border-brandPink/30 text-brandPink font-poppins font-semibold text-sm">Schedule Visit</a>
+        <a href="contact.html" class="mobile-link w-full py-3 rounded-full text-center bg-brandBlue text-white font-poppins font-semibold text-sm shadow-md">Enroll Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================
+       1. CONTACT EXPERIENCE SECTION
+       ======================== -->
+  <section id="contact" class="relative py-28 px-4 sm:px-6 lg:px-8 bg-brandCream overflow-hidden min-h-screen flex flex-col justify-center">
+    
+    <div class="absolute left-[5%] top-1/3 opacity-25 w-6 pointer-events-none animate-bounce">
+      <svg class="text-brandPink fill-current" viewBox="0 0 24 24"><path d="M12,0 L14.5,9.5 L24,12 L14.5,14.5 L12,24 L9.5,14.5 L0,12 L9.5,9.5 Z"/></svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto relative z-10 pt-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Details & Map -->
+        <div class="lg:col-span-6 space-y-8">
+          <div class="space-y-4 text-center lg:text-left">
+            <span class="font-poppins font-bold text-xs text-brandBlue uppercase tracking-widest bg-brandLightBlue px-4 py-1.5 rounded-full">Contact</span>
+            <h2 class="font-baloo font-extrabold text-3xl sm:text-5xl text-brandDark mt-4 leading-tight">
+              Visit Our Happy Center
+            </h2>
+            <p class="font-nunito text-lg text-slate-500">
+              We reside in the heart of Colombo, easily accessible from major residential blocks.
+            </p>
+          </div>
+
+          <!-- Contact Details Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white p-6 rounded-3xl border border-brandDark/5 shadow-sm flex items-start gap-4">
+              <div class="w-10 h-10 bg-brandBlue/15 text-brandBlue rounded-full flex items-center justify-center flex-shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-baloo font-bold text-base text-brandDark leading-none">Location</h4>
+                <p class="font-nunito text-xs text-slate-500 leading-normal">
+                  Narahenpita, Colombo,<br>Sri Lanka
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-brandDark/5 shadow-sm flex items-start gap-4">
+              <div class="w-10 h-10 bg-brandPink/15 text-brandPink rounded-full flex items-center justify-center flex-shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-baloo font-bold text-base text-brandDark leading-none">Phone & Mail</h4>
+                <p class="font-nunito text-xs text-slate-500 leading-none">+94 77 000 0000</p>
+                <p class="font-nunito text-xs text-slate-500 leading-none">hello@ahavacc.lk</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stylized Colombo Map representation inside glass frame -->
+          <div class="w-full h-64 bg-white/70 backdrop-blur-md rounded-4xl border border-white p-4 shadow-playful relative overflow-hidden flex flex-col justify-end">
+            <div class="absolute inset-0 -z-10 bg-brandLightBlue flex items-center justify-center opacity-70">
+              <svg viewBox="0 0 100 100" class="w-full h-full stroke-white/80 stroke-[2] fill-none">
+                <line x1="20" y1="0" x2="20" y2="100" /><line x1="50" y1="0" x2="50" y2="100" /><line x1="80" y1="0" x2="80" y2="100" />
+                <line x1="0" y1="30" x2="100" y2="30" /><line x1="0" y1="60" x2="100" y2="60" />
+                <path d="M10,20 Q30,10 40,40 T80,50 T90,90" stroke="#00AEEF" stroke-width="6" opacity="0.3" />
+                <circle cx="50" cy="50" r="12" fill="#FFF9F2" class="opacity-50" />
+              </svg>
+            </div>
+            
+            <!-- Map marker -->
+            <div class="absolute top-[45%] left-[45%] translate-x-[-50%] translate-y-[-50%] text-brandPink flex flex-col items-center">
+              <div class="animate-bounce">
+                <i data-lucide="map-pin" class="w-10 h-10 fill-brandPink stroke-white stroke-2"></i>
+              </div>
+              <span class="bg-brandDark text-white text-[9px] font-bold px-2 py-0.5 rounded shadow-md mt-1 font-poppins">AHAVA CENTRE</span>
+            </div>
+
+            <!-- Footer indicator -->
+            <div class="bg-white/90 p-4 rounded-3xl border border-slate-100 flex items-center justify-between shadow-md">
+              <div>
+                <p class="font-baloo font-bold text-xs text-brandDark leading-none">Narahenpita Branch</p>
+                <p class="font-nunito text-[10px] text-slate-500">Colombo, Sri Lanka</p>
+              </div>
+              <a href="https://maps.google.com" target="_blank" class="px-3.5 py-2 bg-brandPink text-white font-poppins font-bold text-[10px] rounded-full shadow-md hover:bg-brandPink/95 transition-all">Get Directions</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Glassmorphic Enrollment Form -->
+        <div class="lg:col-span-6">
+          <div class="bg-white/80 backdrop-blur-md p-8 rounded-4xl border border-white/60 shadow-playful space-y-6">
+            <div>
+              <h3 class="font-baloo font-extrabold text-2xl text-brandDark leading-none text-center lg:text-left">Schedule a Visit</h3>
+              <p class="font-nunito text-xs text-slate-500 mt-2 text-center lg:text-left">Fill the registration form, and our Admissions Manager will respond in 2 hours.</p>
+            </div>
+
+            <form id="admissionForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="relative">
+                  <input type="text" id="parentName" required class="w-full px-5 py-3 rounded-2xl bg-white border border-brandDark/10 focus:border-brandBlue outline-none text-sm font-nunito pt-6 pb-2 peer" placeholder=" ">
+                  <label for="parentName" class="absolute left-5 top-4 text-xs text-slate-400 font-poppins font-medium pointer-events-none transition-all duration-300 peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1 peer-focus:text-[10px] peer-focus:text-brandBlue">Parent's Full Name</label>
+                </div>
+                <div class="relative">
+                  <input type="email" id="parentEmail" required class="w-full px-5 py-3 rounded-2xl bg-white border border-brandDark/10 focus:border-brandBlue outline-none text-sm font-nunito pt-6 pb-2 peer" placeholder=" ">
+                  <label for="parentEmail" class="absolute left-5 top-4 text-xs text-slate-400 font-poppins font-medium pointer-events-none transition-all duration-300 peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1 peer-focus:text-[10px] peer-focus:text-brandBlue">Email Address</label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="relative">
+                  <input type="tel" id="parentPhone" required class="w-full px-5 py-3 rounded-2xl bg-white border border-brandDark/10 focus:border-brandBlue outline-none text-sm font-nunito pt-6 pb-2 peer" placeholder=" ">
+                  <label for="parentPhone" class="absolute left-5 top-4 text-xs text-slate-400 font-poppins font-medium pointer-events-none transition-all duration-300 peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1 peer-focus:text-[10px] peer-focus:text-brandBlue">Mobile Number</label>
+                </div>
+                <div class="relative">
+                  <select id="childAge" required class="w-full px-5 py-3 rounded-2xl bg-white border border-brandDark/10 focus:border-brandBlue outline-none text-sm font-nunito pt-6 pb-2 peer appearance-none">
+                    <option value="" disabled selected hidden></option>
+                    <option value="infant">Infant (3 - 12 Months)</option>
+                    <option value="explorer">Explorer (1 - 2 Years)</option>
+                    <option value="preschool">Preschool (2 - 5 Years)</option>
+                    <option value="afterschool">After School Club (5 - 12 Years)</option>
+                  </select>
+                  <label for="childAge" class="absolute left-5 top-1 text-[10px] text-slate-400 font-poppins font-medium pointer-events-none">Child's Age Group</label>
+                  <div class="absolute right-4 top-4 pointer-events-none text-slate-400"><i data-lucide="chevron-down" class="w-4 h-4"></i></div>
+                </div>
+              </div>
+
+              <div class="relative">
+                <textarea id="message" rows="3" class="w-full px-5 py-3 rounded-2xl bg-white border border-brandDark/10 focus:border-brandBlue outline-none text-sm font-nunito pt-6 pb-2 peer" placeholder=" "></textarea>
+                <label for="message" class="absolute left-5 top-4 text-xs text-slate-400 font-poppins font-medium pointer-events-none transition-all duration-300 peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1 peer-focus:text-[10px] peer-focus:text-brandBlue">Additional Notes / Milestones</label>
+              </div>
+
+              <button type="submit" class="w-full py-4 bg-brandPink hover:bg-brandPink/95 text-white font-poppins font-semibold text-sm rounded-2xl shadow-md transition-all duration-300 hover:scale-[1.02]">
+                Submit Visit Request
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================
+       2. CREATIVE FOOTER
+       ======================== -->
+  <footer class="relative bg-brandBlue pt-24 pb-12 overflow-hidden text-white">
+    <div class="absolute top-0 left-0 w-full overflow-hidden line-height-0">
+      <svg viewBox="0 0 1440 120" class="w-full h-16 sm:h-24 fill-brandCream" preserveAspectRatio="none">
+        <path d="M0,32L80,48C160,64,320,96,480,96C640,96,800,64,960,48C1120,32,1280,32,1360,48L1440,64L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-white/20 pb-16">
+      
+      <div class="md:col-span-5 space-y-6 flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full overflow-hidden shadow-md">
+            <img src="logo.jpg" alt="AHAVA Logo" class="w-full h-full object-cover">
+          </div>
+          <div class="text-left">
+            <span class="font-baloo font-extrabold text-2xl text-white tracking-tight leading-none">AHAVA</span>
+            <span class="font-poppins font-semibold text-[10px] tracking-wider text-sky-100 block uppercase">Child Care Centre</span>
+          </div>
+        </div>
+        <p class="font-nunito text-sm text-sky-100 leading-relaxed max-w-sm">
+          A premium, modern child care sanctuary located in Colombo, Sri Lanka, nurturing children aged 3 Months to 12 Years.
+        </p>
+      </div>
+
+      <div class="md:col-span-4 grid grid-cols-2 gap-8 text-center md:text-left">
+        <div class="space-y-4">
+          <h4 class="font-baloo font-bold text-base text-white">Explore</h4>
+          <ul class="space-y-2 text-sm text-sky-100 font-poppins">
+            <li><a href="index.html#about" class="hover:underline">Our Story</a></li>
+            <li><a href="programs.html" class="hover:underline">Programs</a></li>
+            <li><a href="programs.html#adventure" class="hover:underline">Roadmap</a></li>
+            <li><a href="index.html#trust" class="hover:underline">Safety Grid</a></li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h4 class="font-baloo font-bold text-base text-white">Admissions</h4>
+          <ul class="space-y-2 text-sm text-sky-100 font-poppins">
+            <li><a href="contact.html" class="hover:underline">Apply Today</a></li>
+            <li><a href="contact.html" class="hover:underline">Schedule Visit</a></li>
+            <li><a href="programs.html#gallery" class="hover:underline">Gallery</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="md:col-span-3 flex flex-col items-center justify-center">
+        <div class="w-32 h-32 relative animate-float-medium">
+          <svg viewBox="0 0 100 100" class="w-full h-full fill-white stroke-sky-200 stroke-[2]">
+            <ellipse cx="50" cy="70" rx="30" ry="25" />
+            <circle cx="50" cy="40" r="22" />
+            <circle cx="34" cy="24" r="7" />
+            <circle cx="66" cy="24" r="7" />
+            <path d="M 24,65 Q 12,50 18,44" stroke="#FFF" stroke-width="8" stroke-linecap="round" fill="none" class="animate-bounce" style="animation-duration: 1.5s;" />
+            <path d="M 76,65 Q 82,75 84,70" stroke="#FFF" stroke-width="8" stroke-linecap="round" fill="none" />
+            <circle cx="44" cy="38" r="2" fill="#00AEEF" />
+            <circle cx="56" cy="38" r="2" fill="#00AEEF" />
+            <ellipse cx="50" cy="45" rx="5" ry="3" fill="#FF4FA3" />
+          </svg>
+        </div>
+        <span class="font-baloo font-bold text-xs tracking-wider text-sky-200 mt-2 block">AHAVA BEAR WAVES HI!</span>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-sky-200 font-poppins gap-4">
+      <p>&copy; 2026 AHAVA Child Care Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========================
+       GLOBAL INTERACTION SCRIPTS
+       ======================== -->
+  <script>
+    lucide.createIcons();
+
+    // Loader Progress Simulation
+    let progress = 0;
+    const progressInterval = setInterval(() => {
+      progress += Math.floor(Math.random() * 15) + 5;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(progressInterval);
+      }
+      const progressBar = document.getElementById('loadingProgress');
+      if (progressBar) progressBar.style.width = progress + '%';
+    }, 40);
+
+    window.addEventListener('load', () => {
+      clearInterval(progressInterval);
+      const progressBar = document.getElementById('loadingProgress');
+      if (progressBar) progressBar.style.width = '100%';
+      
+      const loader = document.getElementById('loadingScreen');
+      if (loader) {
+        gsap.to(loader, {
+          opacity: 0,
+          duration: 0.5,
+          delay: 0.2,
+          onComplete: () => loader.remove()
+        });
+      }
+    });
+
+    // Custom Interactive Playful Cursor Trail
+    const cursor = document.getElementById('customCursor');
+    const cursorDot = document.getElementById('customCursorDot');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+      cursorDot.style.left = `${e.clientX}px`;
+      cursorDot.style.top = `${e.clientY}px`;
+
+      if (Math.random() < 0.08) {
+        const bubble = document.createElement('div');
+        bubble.className = 'cursor-bubble';
+        bubble.style.left = `${e.clientX}px`;
+        bubble.style.top = `${e.clientY}px`;
+        
+        const size = Math.random() * 15 + 8;
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        
+        const colors = ['#00AEEF', '#FF4FA3', '#9AD94B', '#FFD43B'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        bubble.style.border = `1px solid ${randomColor}`;
+        
+        document.body.appendChild(bubble);
+
+        setTimeout(() => {
+          bubble.remove();
+        }, 800);
+      }
+    });
+
+    const interactiveElements = document.querySelectorAll('a, button, input, select, textarea');
+    interactiveElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '35px';
+        cursor.style.height = '35px';
+        cursor.style.borderColor = '#9AD94B';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '20px';
+        cursor.style.height = '20px';
+        cursor.style.borderColor = '#FF4FA3';
+      });
+    });
+
+    // Sticky Navigation Scroll shadow
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.classList.add('py-2');
+        nav.querySelector('div').classList.remove('bg-white/70');
+        nav.querySelector('div').classList.add('bg-white/95', 'shadow-md');
+      } else {
+        nav.classList.remove('py-2');
+        nav.querySelector('div').classList.remove('bg-white/95', 'shadow-md');
+        nav.querySelector('div').classList.add('bg-white/70');
+      }
+    });
+
+    // Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let isMenuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('hidden');
+        setTimeout(() => {
+          mobileMenu.style.transform = 'translateY(0)';
+          mobileMenu.style.opacity = '1';
+        }, 50);
+        mobileMenuBtn.innerHTML = `<i data-lucide="x" class="w-6 h-6 text-brandDark"></i>`;
+      } else {
+        mobileMenu.style.transform = 'translateY(-10px)';
+        mobileMenu.style.opacity = '0';
+        setTimeout(() => {
+          mobileMenu.classList.add('hidden');
+        }, 300);
+        mobileMenuBtn.innerHTML = `<i data-lucide="menu" class="w-6 h-6 text-brandDark"></i>`;
+      }
+      lucide.createIcons();
+    });
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const parentName = document.getElementById('parentName').value;
+      alert(`Thank you, ${parentName}! Your visit request has been logged successfully. Our admissions representative will contact you in 2 hours.`);
+      document.getElementById('admissionForm').reset();
+    }
+  </script>
+</body>
+</html>

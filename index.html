@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AHAVA Child Care Centre | Colombo, Sri Lanka</title>
+  <meta name="description" content="AHAVA Child Care Centre in Narahenpita, Colombo offers a premium, modern, and playful learning universe for kids aged 3 months to 12 years. Explore our expert programs.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: '#00AEEF',
+            brandPink: '#FF4FA3',
+            brandGreen: '#9AD94B',
+            brandCream: '#FFF9F2',
+            brandDark: '#1E293B',
+            brandLightPink: '#FFF0F6',
+            brandLightBlue: '#E6F7FF',
+            brandLightGreen: '#F6FFED',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            baloo: ['"Baloo 2"', 'sans-serif'],
+            nunito: ['Nunito', 'sans-serif'],
+          },
+          boxShadow: {
+            'playful': '0 10px 25px -5px rgba(255, 79, 163, 0.15), 0 8px 10px -6px rgba(0, 174, 239, 0.15)',
+            'playful-hover': '0 20px 35px -5px rgba(255, 79, 163, 0.25), 0 12px 20px -8px rgba(0, 174, 239, 0.25)',
+            'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.08)',
+          },
+          borderRadius: {
+            '4xl': '2.5rem',
+            '5xl': '3.5rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles -->
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF9F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF4FA3;
+      border-radius: 5px;
+      border: 2px solid #FFF9F2;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00AEEF;
+    }
+
+    /* Custom Cursor Trail Styles */
+    .custom-cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #FF4FA3;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      transition: width 0.2s, height 0.2s, border-color 0.2s;
+      mix-blend-mode: multiply;
+    }
+    .custom-cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: #00AEEF;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .cursor-bubble {
+      position: fixed;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      z-index: 9998;
+      animation: floatBubble 0.8s ease-out forwards;
+    }
+    @keyframes floatBubble {
+      0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate(-50%, -50%) translateY(-30px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Infinite Horizontal Testimonial Track Animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      animation: marquee 35s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Keyframe Animations */
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+    @keyframes float-medium {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(-3deg); }
+    }
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+    }
+    @keyframes blink {
+      0%, 100% { transform: scaleY(1); }
+      5% { transform: scaleY(0.1); }
+      10% { transform: scaleY(1); }
+    }
+
+    .animate-float-slow {
+      animation: float-slow 6s ease-in-out infinite;
+    }
+    .animate-float-medium {
+      animation: float-medium 4s ease-in-out infinite;
+    }
+    .animate-spin-slow {
+      animation: spin-slow 20s linear infinite;
+    }
+    .animate-pulse-soft {
+      animation: pulse-soft 3s ease-in-out infinite;
+    }
+    .animate-blink {
+      animation: blink 4s infinite;
+    }
+
+    /* Live CCTV Pulsing Dot */
+    .live-dot {
+      animation: cctvPulse 1.5s infinite;
+    }
+    @keyframes cctvPulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Wavy Divider SVG shapes */
+    .wavy-divider {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+  </style>
+</head>
+<body class="bg-brandCream font-nunito text-brandDark overflow-x-hidden">
+
+  <!-- ========================
+       LOADING SCREEN
+       ======================== -->
+  <div id="loadingScreen" class="fixed inset-0 bg-brandCream z-[99999] flex flex-col items-center justify-center">
+    <div class="relative w-36 h-36 flex items-center justify-center mb-4">
+      <div class="absolute inset-0 rounded-full border-4 border-dashed border-brandPink animate-spin-slow"></div>
+      <img src="logo.jpg" alt="AHAVA Logo" class="w-24 h-24 rounded-full object-cover shadow-lg transform scale-95 animate-pulse-soft">
+    </div>
+    <p class="font-baloo font-extrabold text-xl text-brandDark">Loading AHAVA Universe...</p>
+    <div class="h-1.5 w-40 bg-brandDark/10 rounded-full overflow-hidden mt-4">
+      <div class="h-full bg-brandBlue rounded-full transition-all duration-75" style="width: 0%" id="loadingProgress"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Custom Cursor (Hidden on Touch Devices) -->
+  <div id="customCursor" class="custom-cursor hidden md:block"></div>
+  <div id="customCursorDot" class="custom-cursor-dot hidden md:block"></div>
+
+  <!-- Progress Indicator Balloon -->
+  <div id="progressContainer" class="fixed right-4 md:right-8 top-1/4 h-1/2 w-8 z-40 hidden sm:flex flex-col items-center pointer-events-none">
+    <div class="h-full w-1 bg-brandBlue/20 rounded-full relative">
+      <div id="progressBar" class="absolute top-0 left-0 w-full bg-brandBlue rounded-full transition-all duration-75" style="height: 0%"></div>
+      <!-- Hot Air Balloon Icon -->
+      <div id="progressBalloon" class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-14 transition-all duration-75" style="top: 0%">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" class="w-full h-full drop-shadow-md">
+          <!-- Balloon Envelope -->
+          <path d="M32,2 C16,2 8,15 8,28 C8,42 22,50 32,56 C42,50 56,42 56,28 C56,15 48,2 32,2 Z" fill="#FF4FA3" />
+          <!-- Stripes -->
+          <path d="M32,2 C24,2 18,15 18,28 C18,40 26,49 32,56 C38,49 46,40 46,28 C46,15 40,2 32,2 Z" fill="#00AEEF" />
+          <path d="M32,2 C28,2 26,15 26,28 C26,38 30,46 32,56 C34,46 38,38 38,28 C38,15 36,2 32,2 Z" fill="#9AD94B" />
+          <!-- Basket Lines -->
+          <line x1="24" y1="53" x2="26" y2="64" stroke="#1E293B" stroke-width="2" />
+          <line x1="40" y1="53" x2="38" y2="64" stroke="#1E293B" stroke-width="2" />
+          <!-- Basket -->
+          <rect x="25" y="64" width="14" height="10" rx="2" fill="#D97706" stroke="#1E293B" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Widget -->
+  <a href="https://wa.me/94770000000" target="_blank" class="fixed bottom-6 left-6 z-50 group flex items-center bg-emerald-500 text-white px-4 py-3 rounded-full shadow-lg hover:bg-emerald-600 transition-all duration-300 transform hover:scale-105">
+    <div class="relative w-6 h-6 flex items-center justify-center mr-2">
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.638 1.977 14.174 1.053 11.999 1.053 6.562 1.053 2.137 5.424 2.133 10.856c-.001 1.737.457 3.432 1.328 4.931L2.435 21.36l5.77-1.512c1.472.8 3.125 1.22 4.814 1.222h.001zm10.74-7.447c-.29-.145-1.71-.845-1.973-.94-.265-.097-.457-.145-.65.145-.19.29-.738.94-.903 1.13-.167.19-.332.215-.623.07-2.9-.145-4.83-1.085-6.7-4.22-.3-.513.3-.476.85-1.59.083-.166.04-.31-.02-.455-.06-.145-.457-1.1-.627-1.51-.162-.39-.33-.336-.457-.342-.12-.006-.258-.007-.396-.007-.138 0-.36.052-.55.258-.19.206-.724.708-.724 1.725s.74 2.002.84 2.14c.1.137 1.457 2.224 3.53 3.122 1.636.708 2.247.79 3.05.71.74-.075 1.71-.698 1.95-1.373.24-.675.24-1.253.17-1.373-.07-.12-.26-.19-.55-.335z"/>
+      </svg>
+      <span class="absolute -top-3 -right-3 flex h-4 w-4">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-4 w-4 bg-brandPink text-[9px] items-center justify-center font-bold">1</span>
+      </span>
+    </div>
+    <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out font-poppins text-sm font-semibold whitespace-nowrap">Chat with us</span>
+  </a>
+
+  <!-- Sticky Glass Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-4 sm:px-6 lg:px-8 py-4 transition-all duration-300">
+    <div class="max-w-7xl mx-auto bg-white/70 backdrop-blur-md rounded-full border border-white/50 px-4 sm:px-8 py-3 flex items-center justify-between shadow-glass">
+      
+      <!-- Brand Logo (INTEGRATED LOGO.JPG) -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full overflow-hidden shadow-md transform group-hover:rotate-12 transition-transform duration-300">
+          <img src="logo.jpg" alt="AHAVA Child Care Centre Logo" class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col">
+          <span class="font-baloo font-extrabold text-lg sm:text-2xl text-brandDark tracking-tight leading-none group-hover:text-brandBlue transition-colors duration-300">AHAVA</span>
+          <span class="font-poppins font-semibold text-[9px] sm:text-[11px] tracking-wider text-brandPink leading-tight uppercase">Child Care Centre</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <div class="hidden lg:flex items-center gap-8 font-poppins font-medium text-sm text-brandDark">
+        <a href="index.html" class="relative hover:text-brandBlue text-brandBlue transition-colors duration-300 py-1 group">
+          Home
+          <span class="absolute bottom-0 left-0 w-full h-0.5 bg-brandBlue"></span>
+        </a>
+        <a href="index.html#about" class="relative hover:text-brandBlue transition-colors duration-300 py-1 group">
+          Our Story
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandBlue transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="programs.html" class="relative hover:text-brandPink transition-colors duration-300 py-1 group">
+          Programs
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="programs.html#adventure" class="relative hover:text-brandGreen transition-colors duration-300 py-1 group">
+          Daily Roadmap
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandGreen transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="index.html#trust" class="relative hover:text-brandBlue transition-colors duration-300 py-1 group">
+          Why AHAVA
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandBlue transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="programs.html#gallery" class="relative hover:text-brandPink transition-colors duration-300 py-1 group">
+          Gallery
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="contact.html" class="relative hover:text-brandGreen transition-colors duration-300 py-1 group">
+          Contact
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandGreen transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="hidden sm:flex items-center gap-4">
+        <a href="contact.html" class="px-5 py-2.5 rounded-full border-2 border-brandPink/30 hover:border-brandPink text-brandPink font-poppins font-semibold text-xs transition-all duration-300 hover:scale-105">
+          Schedule Visit
+        </a>
+        <a href="contact.html" class="px-6 py-2.5 rounded-full bg-brandBlue hover:bg-brandBlue/90 text-white font-poppins font-semibold text-xs shadow-playful hover:shadow-playful-hover transition-all duration-300 hover:scale-105">
+          Enroll Now
+        </a>
+      </div>
+
+      <!-- Mobile Menu Trigger -->
+      <button id="mobileMenuBtn" class="lg:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-brandCream transition-colors duration-300">
+        <i data-lucide="menu" class="w-6 h-6 text-brandDark"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer (INTEGRATED LOGO) -->
+    <div id="mobileMenu" class="hidden absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-lg rounded-3xl p-6 shadow-xl border border-white/40 flex flex-col gap-4 z-40 transform translate-y-[-10px] opacity-0 transition-all duration-300">
+      <div class="flex items-center gap-3 mb-4 pb-4 border-b border-brandDark/5">
+        <img src="logo.jpg" alt="AHAVA Logo" class="w-10 h-10 rounded-full object-cover">
+        <span class="font-baloo font-bold text-lg text-brandDark">AHAVA Centre</span>
+      </div>
+      <a href="index.html" class="mobile-link py-2 font-baloo font-bold text-lg text-brandBlue">Home</a>
+      <a href="index.html#about" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandBlue">Our Story</a>
+      <a href="programs.html" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandPink">Programs</a>
+      <a href="programs.html#adventure" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandGreen">Daily Roadmap</a>
+      <a href="index.html#trust" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandBlue">Why AHAVA</a>
+      <a href="programs.html#gallery" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandPink">Gallery</a>
+      <a href="contact.html" class="mobile-link py-2 font-baloo font-bold text-lg text-brandDark hover:text-brandGreen">Contact</a>
+      <div class="h-px bg-brandDark/10 my-2"></div>
+      <div class="flex flex-col gap-3">
+        <a href="contact.html" class="mobile-link w-full py-3 rounded-full text-center border-2 border-brandPink/30 text-brandPink font-poppins font-semibold text-sm">Schedule Visit</a>
+        <a href="contact.html" class="mobile-link w-full py-3 rounded-full text-center bg-brandBlue text-white font-poppins font-semibold text-sm shadow-md">Enroll Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================
+       1. FLOATING HERO SECTION
+       ======================== -->
+  <section id="hero" class="relative min-h-screen pt-28 pb-20 px-4 sm:px-6 lg:px-8 flex flex-col justify-center overflow-hidden bg-gradient-to-b from-brandLightBlue via-brandCream to-brandCream">
+    
+    <!-- Floating cartoon clouds (GSAP animated) -->
+    <div class="cloud absolute top-20 left-[-10%] w-32 sm:w-48 opacity-40 pointer-events-none animate-float-slow">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" fill="white">
+        <path d="M20,40 A15,15 0 0,1 35,25 A20,20 0 0,1 70,25 A15,15 0 0,1 85,40 A10,10 0 0,1 75,50 L25,50 A10,10 0 0,1 20,40 Z"/>
+      </svg>
+    </div>
+    <div class="cloud absolute top-40 right-[-5%] w-40 sm:w-60 opacity-30 pointer-events-none animate-float-medium" style="animation-delay: -2s;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" fill="white">
+        <path d="M20,40 A15,15 0 0,1 35,25 A20,20 0 0,1 70,25 A15,15 0 0,1 85,40 A10,10 0 0,1 75,50 L25,50 A10,10 0 0,1 20,40 Z"/>
+      </svg>
+    </div>
+    <div class="cloud absolute bottom-12 left-[15%] w-24 sm:w-36 opacity-30 pointer-events-none animate-float-slow" style="animation-delay: -4s;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" fill="white">
+        <path d="M20,40 A15,15 0 0,1 35,25 A20,20 0 0,1 70,25 A15,15 0 0,1 85,40 A10,10 0 0,1 75,50 L25,50 A10,10 0 0,1 20,40 Z"/>
+      </svg>
+    </div>
+
+    <!-- Cartoon sun animation -->
+    <div class="absolute top-20 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-[12%] w-28 h-28 pointer-events-none z-10">
+      <div class="w-full h-full relative animate-spin-slow">
+        <!-- Sun Rays -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="w-full h-full text-amber-400 fill-current opacity-80">
+          <path d="M60,0 L65,15 L78,5 L75,20 L91,15 L83,28 L98,28 L87,39 L100,45 L86,51 L96,60 L83,63 L91,75 L77,73 L82,88 L69,82 L71,97 L60,88 L58,103 L49,94 L43,109 L38,96 L29,107 L27,92 L15,100 L18,85 L4,90 L11,77 L0,78 L10,66 L0,61 L12,54 L2,46 L15,42 L7,31 L20,31 L16,17 L29,21 L29,6 L39,15 L45,1 L50,15 Z" />
+        </svg>
+      </div>
+      <!-- Sun Face (Centered, non-spinning) -->
+      <div class="absolute inset-4 bg-amber-300 rounded-full shadow-md flex items-center justify-center">
+        <svg viewBox="0 0 60 60" class="w-12 h-12 fill-brandDark">
+          <ellipse cx="20" cy="22" rx="3.5" ry="5" class="animate-blink" />
+          <ellipse cx="40" cy="22" rx="3.5" ry="5" class="animate-blink" />
+          <circle cx="15" cy="30" r="4.5" fill="#FF4FA3" class="opacity-60" />
+          <circle cx="45" cy="30" r="4.5" fill="#FF4FA3" class="opacity-60" />
+          <path d="M 22,32 A 8,8 0 0,0 38,32" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Floating Sparkles / Stars -->
+    <div class="absolute top-[35%] right-[25%] pointer-events-none animate-bounce" style="animation-duration: 3s;">
+      <svg class="w-8 h-8 text-brandPink fill-current opacity-60" viewBox="0 0 24 24">
+        <path d="M12,0 L14.5,9.5 L24,12 L14.5,14.5 L12,24 L9.5,14.5 L0,12 L9.5,9.5 Z"/>
+      </svg>
+    </div>
+    <div class="absolute bottom-[30%] left-[8%] pointer-events-none animate-bounce" style="animation-duration: 4.5s; animation-delay: 1s;">
+      <svg class="w-6 h-6 text-brandGreen fill-current opacity-50" viewBox="0 0 24 24">
+        <path d="M12,0 L14.5,9.5 L24,12 L14.5,14.5 L12,24 L9.5,14.5 L0,12 L9.5,9.5 Z"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20">
+      
+      <!-- Left Column: Copywriting -->
+      <div class="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start">
+        <div class="inline-flex items-center gap-2 bg-brandPink/15 border border-brandPink/30 text-brandPink px-4 py-1.5 rounded-full font-poppins font-bold text-xs uppercase tracking-wider mb-6 animate-pulse-soft">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Playful Learning Universe
+        </div>
+        
+        <h1 class="font-baloo font-extrabold text-4xl sm:text-5xl lg:text-7.5xl text-brandDark leading-tight mb-6">
+          Where Little Minds <br>
+          <span class="text-brandBlue relative">Grow Bright
+            <svg class="absolute bottom-[-10px] left-0 w-full" viewBox="0 0 100 10" preserveAspectRatio="none" fill="none" stroke="#9AD94B" stroke-width="4" stroke-linecap="round">
+              <path d="M0,5 Q50,9 100,5"/>
+            </svg>
+          </span>
+        </h1>
+        
+        <p class="font-nunito text-lg sm:text-xl text-slate-600 max-w-lg mb-8 leading-relaxed">
+          A joyful, premium learning space designed for your child’s emotional growth, creative discovery, and future potential. Located in Colombo, Sri Lanka.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <a href="programs.html" class="group flex items-center justify-center gap-2 px-8 py-4 bg-brandPink hover:bg-brandPink/95 text-white font-poppins font-semibold text-base rounded-full shadow-playful hover:shadow-playful-hover transition-all duration-300 hover:scale-105">
+            Explore Programs
+            <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform"></i>
+          </a>
+          <a href="contact.html" class="flex items-center justify-center gap-2 px-8 py-4 bg-white border-2 border-brandBlue/30 hover:border-brandBlue text-brandBlue font-poppins font-semibold text-base rounded-full transition-all duration-300 hover:scale-105 shadow-sm">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            Schedule Visit
+          </a>
+        </div>
+
+        <!-- Statistics Overlay -->
+        <div class="grid grid-cols-2 gap-4 mt-12 w-full max-w-md">
+          <div class="bg-white/60 backdrop-blur-sm p-4 rounded-2xl border border-white/50 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 bg-brandBlue/20 rounded-full flex items-center justify-center text-brandBlue">
+              <i data-lucide="smile" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-baloo font-bold text-lg text-brandDark leading-none">500+</p>
+              <p class="font-poppins text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Happy Kids</p>
+            </div>
+          </div>
+          <div class="bg-white/60 backdrop-blur-sm p-4 rounded-2xl border border-white/50 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 bg-brandGreen/20 rounded-full flex items-center justify-center text-brandGreen">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-baloo font-bold text-lg text-brandDark leading-none">100% Safe</p>
+              <p class="font-poppins text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Learning Space</p>
+            </div>
+          </div>
+          <div class="bg-white/60 backdrop-blur-sm p-4 rounded-2xl border border-white/50 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 bg-brandPink/20 rounded-full flex items-center justify-center text-brandPink">
+              <i data-lucide="heart" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-baloo font-bold text-lg text-brandDark leading-none">Expert</p>
+              <p class="font-poppins text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Child Care</p>
+            </div>
+          </div>
+          <div class="bg-white/60 backdrop-blur-sm p-4 rounded-2xl border border-white/50 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-500">
+              <i data-lucide="palette" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-baloo font-bold text-lg text-brandDark leading-none">Fun & Art</p>
+              <p class="font-poppins text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Activities</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Happy children image collage with central LOGO badge -->
+      <div class="lg:col-span-6 relative flex justify-center items-center py-10 lg:py-0">
+        <div class="absolute w-[80%] h-[80%] bg-gradient-to-tr from-brandBlue/10 to-brandPink/10 rounded-full blur-2xl -z-10 animate-pulse-soft"></div>
+        
+        <div class="relative w-full max-w-[480px] aspect-[4/5] flex items-center justify-center">
+          
+          <!-- Image Card 1 -->
+          <div class="absolute top-[5%] left-[5%] w-[45%] aspect-square rounded-3xl overflow-hidden border-4 border-white shadow-playful rotate-[-6deg] hover:rotate-0 hover:scale-105 transition-all duration-300 z-10 group">
+            <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=400&q=80" alt="Smiling Child at AHAVA" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          </div>
+
+          <!-- Image Card 2 -->
+          <div class="absolute top-[18%] right-[2%] w-[45%] aspect-[4/3] rounded-3xl overflow-hidden border-4 border-white shadow-playful rotate-[8deg] hover:rotate-0 hover:scale-105 transition-all duration-300 z-20 group">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" alt="Kids playing puzzle" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          </div>
+
+          <!-- Image Card 3 -->
+          <div class="absolute bottom-[10%] left-[0%] w-[48%] aspect-[4/3] rounded-3xl overflow-hidden border-4 border-white shadow-playful rotate-[4deg] hover:rotate-0 hover:scale-105 transition-all duration-300 z-20 group">
+            <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=400&q=80" alt="Child drawing" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          </div>
+
+          <!-- Image Card 4 -->
+          <div class="absolute bottom-[2%] right-[8%] w-[43%] aspect-square rounded-3xl overflow-hidden border-4 border-white shadow-playful rotate-[-10deg] hover:rotate-0 hover:scale-105 transition-all duration-300 z-10 group">
+            <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=400&q=80" alt="Kids in circle" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          </div>
+
+          <!-- INTEGRATED CENTRAL LOGO BADGE -->
+          <div class="absolute w-24 h-24 bg-white rounded-full border-4 border-brandGreen shadow-lg flex items-center justify-center rotate-[-5deg] hover:scale-110 transition-transform duration-300 z-30 pointer-events-auto overflow-hidden">
+            <img src="logo.jpg" alt="AHAVA Logo Badge" class="w-full h-full object-cover">
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Curved Bottom Wave -->
+    <div class="wavy-divider bottom-0 h-16 sm:h-24">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="w-full h-full fill-white">
+        <path d="M0,32L60,48C120,64,240,96,360,96C480,96,600,64,720,48C840,32,960,32,1080,48C1200,64,1320,96,1380,112L1440,128L1440,128L1380,128C1320,128,1200,128,1080,128C960,128,840,128,720,128C600,128,480,128,360,128C240,128,120,128,60,128L0,128Z"></path>
+      </svg>
+    </div>
+
+  </section>
+
+  <!-- ========================
+       2. INTERACTIVE STORY SECTION
+       ======================== -->
+  <section id="about" class="relative py-24 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
+    <div class="absolute left-[-2%] top-1/4 opacity-15 w-32 pointer-events-none">
+      <svg viewBox="0 0 100 100" fill="#FF4FA3" class="w-full h-full"><path d="M30,20 Q10,40 30,60 T70,60 T70,20 Z" /></svg>
+    </div>
+    <div class="absolute right-[5%] bottom-10 opacity-15 w-24 pointer-events-none">
+      <svg viewBox="0 0 100 100" fill="#9AD94B" class="w-full h-full"><polygon points="50,15 90,85 10,85" /></svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <span class="font-poppins font-bold text-xs text-brandBlue uppercase tracking-widest bg-brandLightBlue px-4 py-1.5 rounded-full">Our DNA</span>
+        <h2 class="font-baloo font-extrabold text-3xl sm:text-5xl text-brandDark mt-4 mb-6 leading-tight">
+          How We Nurture Every Bright Spark
+        </h2>
+        <p class="font-nunito text-lg text-slate-500">
+          Our methodology is unique. We don't just teach, we construct a playground of imagination where children grow emotionally, socially, and intellectually.
+        </p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="relative border-l-4 border-dashed border-brandBlue/20 max-w-4xl mx-auto pl-6 sm:pl-10 space-y-16">
+        
+        <div class="absolute left-[-10px] top-0 w-4 h-full flex flex-col justify-between pointer-events-none">
+          <div class="w-4 h-4 rounded-full bg-brandPink shadow-md"></div>
+          <div class="w-4 h-4 rounded-full bg-brandBlue shadow-md"></div>
+          <div class="w-4 h-4 rounded-full bg-brandGreen shadow-md"></div>
+          <div class="w-4 h-4 rounded-full bg-amber-400 shadow-md"></div>
+        </div>
+
+        <!-- Node 1 -->
+        <div class="relative bg-brandCream/40 rounded-3xl p-6 sm:p-8 border border-brandDark/5 hover:border-brandPink/30 shadow-sm hover:shadow-md transition-all duration-300 group">
+          <div class="absolute -left-12 sm:-left-16 top-6 w-12 h-12 rounded-full bg-brandPink text-white flex items-center justify-center font-baloo font-extrabold text-lg shadow-md border-4 border-white">1</div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7">
+              <h3 class="font-baloo font-bold text-2xl text-brandPink mb-3 flex items-center gap-2">
+                <i data-lucide="heart" class="w-6 h-6"></i> Love & Unconditional Care
+              </h3>
+              <p class="font-nunito text-slate-600 leading-relaxed">
+                Before learning happens, trust must grow. We start with unconditional love and empathy. Every child at AHAVA has dedicated caregivers who understand their expressions, their laughs, and their quiet moments, ensuring a second-home warmth.
+              </p>
+            </div>
+            <div class="md:col-span-5 flex justify-center">
+              <div class="w-full max-w-[200px] aspect-square bg-brandLightPink rounded-2xl overflow-hidden shadow-inner flex items-center justify-center p-3 border border-brandPink/20 transform group-hover:scale-105 transition-transform duration-300">
+                <svg viewBox="0 0 100 100" class="w-full h-full fill-brandPink"><path d="M50,85 C20,55 5,40 5,25 C5,10 20,5 35,15 C50,30 50,30 50,30 C50,30 50,30 65,15 C80,5 95,10 95,25 C95,40 80,55 50,85 Z" /></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node 2 -->
+        <div class="relative bg-brandCream/40 rounded-3xl p-6 sm:p-8 border border-brandDark/5 hover:border-brandBlue/30 shadow-sm hover:shadow-md transition-all duration-300 group">
+          <div class="absolute -left-12 sm:-left-16 top-6 w-12 h-12 rounded-full bg-brandBlue text-white flex items-center justify-center font-baloo font-extrabold text-lg shadow-md border-4 border-white">2</div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7">
+              <h3 class="font-baloo font-bold text-2xl text-brandBlue mb-3 flex items-center gap-2">
+                <i data-lucide="toy-brick" class="w-6 h-6"></i> Learning Through Play
+              </h3>
+              <p class="font-nunito text-slate-600 leading-relaxed">
+                Blocks are not just blocks; they are structural engineering concepts. Painting is not just shapes; it is neuro-motor training. We wrap our curriculum in structured games, storytelling sessions, puzzles, and sensory play, teaching crucial skills.
+              </p>
+            </div>
+            <div class="md:col-span-5 flex justify-center">
+              <div class="w-full max-w-[200px] aspect-square bg-brandLightBlue rounded-2xl overflow-hidden shadow-inner flex items-center justify-center p-4 border border-brandBlue/20 transform group-hover:scale-105 transition-transform duration-300">
+                <svg viewBox="0 0 100 100" class="w-full h-full fill-brandBlue"><rect x="15" y="45" width="30" height="40" rx="4" /><rect x="55" y="15" width="30" height="70" rx="4" /><circle cx="30" cy="35" r="10" /><circle cx="70" cy="35" r="10" /></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node 3 -->
+        <div class="relative bg-brandCream/40 rounded-3xl p-6 sm:p-8 border border-brandDark/5 hover:border-brandGreen/30 shadow-sm hover:shadow-md transition-all duration-300 group">
+          <div class="absolute -left-12 sm:-left-16 top-6 w-12 h-12 rounded-full bg-brandGreen text-white flex items-center justify-center font-baloo font-extrabold text-lg shadow-md border-4 border-white">3</div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7">
+              <h3 class="font-baloo font-bold text-2xl text-brandGreen mb-3 flex items-center gap-2">
+                <i data-lucide="sprout" class="w-6 h-6"></i> Emotional & Social Growth
+              </h3>
+              <p class="font-nunito text-slate-600 leading-relaxed">
+                We believe EQ is as critical as IQ. Through collaborative play, sharing exercises, peer-to-peer activities, and feeling-management circles, we teach empathy, self-awareness, communication, and emotional resilience from a very young age.
+              </p>
+            </div>
+            <div class="md:col-span-5 flex justify-center">
+              <div class="w-full max-w-[200px] aspect-square bg-brandLightGreen rounded-2xl overflow-hidden shadow-inner flex items-center justify-center p-4 border border-brandGreen/20 transform group-hover:scale-105 transition-transform duration-300">
+                <svg viewBox="0 0 100 100" class="w-full h-full fill-brandGreen"><path d="M50,85 C50,85 20,60 20,40 C20,25 35,15 50,30 C65,15 80,25 80,40 C80,60 50,85 50,85 Z" /><path d="M50,85 L50,15 L65,25" stroke="#FFF" stroke-width="4" stroke-linecap="round" fill="none" /></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node 4 -->
+        <div class="relative bg-brandCream/40 rounded-3xl p-6 sm:p-8 border border-brandDark/5 hover:border-amber-400/30 shadow-sm hover:shadow-md transition-all duration-300 group">
+          <div class="absolute -left-12 sm:-left-16 top-6 w-12 h-12 rounded-full bg-amber-400 text-white flex items-center justify-center font-baloo font-extrabold text-lg shadow-md border-4 border-white">4</div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7">
+              <h3 class="font-baloo font-bold text-2xl text-amber-500 mb-3 flex items-center gap-2">
+                <i data-lucide="shield" class="w-6 h-6"></i> Bulletproof Safe Environment
+              </h3>
+              <p class="font-nunito text-slate-600 leading-relaxed">
+                Physical protection is our base promise. Our Colombo facility boasts fully child-proof custom rounded-edge furniture, biometric secure entry, continuous CCTV streams, hypoallergenic spaces, and certified pediatric emergency first-responders.
+              </p>
+            </div>
+            <div class="md:col-span-5 flex justify-center">
+              <div class="w-full max-w-[200px] aspect-square bg-amber-50 rounded-2xl overflow-hidden shadow-inner flex items-center justify-center p-4 border border-amber-300/20 transform group-hover:scale-105 transition-transform duration-300">
+                <svg viewBox="0 0 100 100" class="w-full h-full fill-amber-400"><path d="M50,10 L85,25 L85,55 C85,75 50,90 50,90 C50,90 15,75 15,55 L15,25 Z" /></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================
+       3. PARENT TRUST SECTION (BENTO GRID)
+       ======================== -->
+  <section id="trust" class="relative py-24 px-4 sm:px-6 lg:px-8 bg-brandCream overflow-hidden">
+    <div class="wavy-divider top-0 h-12 bg-white">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="w-full h-full fill-brandCream"><path d="M0,0 C480,60 960,60 1440,0 L1440,60 L0,60 Z" /></svg>
+    </div>
+    
+    <div class="max-w-7xl mx-auto relative z-10 pt-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="font-poppins font-bold text-xs text-brandBlue uppercase tracking-widest bg-brandLightBlue px-4 py-1.5 rounded-full">Parent Trust</span>
+        <h2 class="font-baloo font-extrabold text-3xl sm:text-5xl text-brandDark mt-4 mb-6 leading-tight">
+          Where Safety Meets Excellence
+        </h2>
+        <p class="font-nunito text-lg text-slate-500">
+          We treat parent security and infrastructure with the highest standard of corporate vigilance, and wrap it in a child-friendly atmosphere.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Grid Item 1: CCTV Live Stream -->
+        <div class="md:col-span-2 bg-white rounded-3xl p-6 sm:p-8 border border-brandDark/5 shadow-sm hover:shadow-playful hover:border-brandBlue/30 transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute inset-0 bg-gradient-to-tr from-brandBlue/5 to-transparent -z-10"></div>
+          <div class="flex flex-col sm:flex-row gap-6 justify-between items-start">
+            <div class="space-y-4 max-w-md">
+              <span class="inline-flex items-center gap-1.5 bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-bold font-poppins">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-600 live-dot"></span> LIVE APP MONITORING
+              </span>
+              <h3 class="font-baloo font-bold text-2xl text-brandDark">CCTV Streaming for Parents</h3>
+              <p class="font-nunito text-sm text-slate-500 leading-relaxed">
+                Parents get secure, unique encrypted credentials to view live streams of classrooms and play zones.
+              </p>
+              <div class="flex gap-4">
+                <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-600"><i data-lucide="shield-check" class="w-4 h-4 text-brandBlue"></i> Encrypted</div>
+                <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-600"><i data-lucide="smartphone" class="w-4 h-4 text-brandBlue"></i> Parent App</div>
+              </div>
+            </div>
+            <div class="w-full sm:w-60 h-40 bg-slate-900 rounded-2xl relative overflow-hidden shadow-inner flex items-center justify-center border-4 border-slate-800">
+              <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=400&q=80" alt="CCTV Feed" class="w-full h-full object-cover opacity-60">
+              <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-white/5 to-transparent bg-[length:100%_4px]"></div>
+              <span class="absolute top-2 left-2 bg-black/60 text-[9px] text-white px-2 py-0.5 rounded font-poppins">Cam-04: Toddler Art</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Item 2: Hygienic Classrooms -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brandDark/5 shadow-sm hover:shadow-playful hover:border-brandGreen/30 transition-all duration-300 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-12 h-12 bg-brandGreen/20 rounded-2xl flex items-center justify-center text-brandGreen"><i data-lucide="sparkles" class="w-6 h-6"></i></div>
+            <h3 class="font-baloo font-bold text-xl text-brandDark">100% Hygienic & Clean</h3>
+            <p class="font-nunito text-sm text-slate-500 leading-relaxed">
+              We sanitize every corner every 3 hours using kid-safe botanical sanitizers. HEPA filters ensure continuous fresh air.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-brandGreen font-bold font-poppins uppercase">
+            <span>HEPA Air Filtration</span><i data-lucide="check" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Grid Item 3: Loving Certified Teachers -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brandDark/5 shadow-sm hover:shadow-playful hover:border-brandPink/30 transition-all duration-300 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-12 h-12 bg-brandPink/20 rounded-2xl flex items-center justify-center text-brandPink"><i data-lucide="heart-handshake" class="w-6 h-6"></i></div>
+            <h3 class="font-baloo font-bold text-xl text-brandDark">ECE Loving Teachers</h3>
+            <p class="font-nunito text-sm text-slate-500 leading-relaxed">
+              Every teacher at AHAVA holds an accredited Early Childhood Education degree and is certified in pediatric first-aid.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-brandPink font-bold font-poppins uppercase">
+            <span>ECE Accredited Staff</span><i data-lucide="check" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Grid Item 4: Real-time logs -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brandDark/5 shadow-sm hover:shadow-playful hover:border-brandBlue/30 transition-all duration-300 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-12 h-12 bg-brandBlue/20 rounded-2xl flex items-center justify-center text-brandBlue"><i data-lucide="activity" class="w-6 h-6"></i></div>
+            <h3 class="font-baloo font-bold text-xl text-brandDark">Instant Diary Logs</h3>
+            <p class="font-nunito text-sm text-slate-500 leading-relaxed">
+              Get detailed updates regarding diaper changes, sleep durations, milk intake, and daily achievements instantly on your phone.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-brandBlue font-bold font-poppins uppercase">
+            <span>Milestone Tracking</span><i data-lucide="check" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Grid Item 5: Safe Transportation -->
+        <div class="md:col-span-2 bg-white rounded-3xl p-6 sm:p-8 border border-brandDark/5 shadow-sm hover:shadow-playful hover:border-amber-400/30 transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute inset-0 bg-gradient-to-tr from-amber-400/5 to-transparent -z-10"></div>
+          <div class="flex flex-col sm:flex-row gap-6 justify-between items-center">
+            <div class="space-y-4 max-w-md">
+              <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-600 px-3 py-1 rounded-full text-xs font-bold font-poppins"><i data-lucide="truck" class="w-3.5 h-3.5"></i> TRANSPORTATION</span>
+              <h3 class="font-baloo font-bold text-2xl text-brandDark">Safe Kids Shuttles</h3>
+              <p class="font-nunito text-sm text-slate-500 leading-relaxed">
+                GPS-tracked air-conditioned vans serving Colombo suburbs, accompanied by an onboard female marshal.
+              </p>
+            </div>
+            <div class="w-full sm:w-60 h-32 bg-amber-50 rounded-2xl relative border border-amber-200/50 flex flex-col justify-center p-4">
+              <svg viewBox="0 0 100 40" class="w-full h-12">
+                <path d="M 5,20 Q 50,35 95,20" fill="none" stroke="#D97706" stroke-dasharray="3 3" stroke-width="1.5"/>
+                <g class="animate-bounce" style="animation-duration: 2s;">
+                  <rect x="40" y="8" width="16" height="10" rx="2" fill="#FBBF24" />
+                  <circle cx="44" cy="20" r="2.5" fill="#1E293B" />
+                  <circle cx="52" cy="20" r="2.5" fill="#1E293B" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================
+       4. TESTIMONIAL SLIDER
+       ======================== -->
+  <section class="relative py-24 bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="font-poppins font-bold text-xs text-brandBlue uppercase tracking-widest bg-brandLightBlue px-4 py-1.5 rounded-full">Reviews</span>
+        <h2 class="font-baloo font-extrabold text-3xl sm:text-5xl text-brandDark mt-4 mb-6 leading-tight">
+          What Parents Say About Us
+        </h2>
+      </div>
+    </div>
+
+    <!-- Infinite horizontal slider -->
+    <div class="relative w-full overflow-hidden py-4 flex">
+      <div class="flex gap-6 whitespace-nowrap animate-marquee">
+        <!-- Review 1 -->
+        <div class="inline-block bg-brandCream/50 border border-brandDark/5 p-6 rounded-3xl shadow-sm w-96 flex flex-col justify-between whitespace-normal select-none">
+          <div class="space-y-4">
+            <div class="flex gap-1 text-amber-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="font-nunito italic text-slate-600 text-sm leading-relaxed">
+              "Sending Ariya to AHAVA was the best decision. The CCTV app makes us feel so connected, and the teachers in Narahenpita are so loving!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 border-t border-slate-100 pt-4">
+            <div class="w-10 h-10 bg-brandBlue text-white font-baloo font-bold rounded-full flex items-center justify-center">AP</div>
+            <div>
+              <h4 class="font-baloo font-bold text-sm text-brandDark">Anura Perera</h4>
+              <p class="font-poppins text-[10px] text-slate-400 font-semibold uppercase">Parent of Toddler</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="inline-block bg-brandCream/50 border border-brandDark/5 p-6 rounded-3xl shadow-sm w-96 flex flex-col justify-between whitespace-normal select-none">
+          <div class="space-y-4">
+            <div class="flex gap-1 text-amber-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="font-nunito italic text-slate-600 text-sm leading-relaxed">
+              "The program structure is stellar. My daughter learnt so much sensory art, and the safe private shuttle service is incredibly punctual."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 border-t border-slate-100 pt-4">
+            <div class="w-10 h-10 bg-brandPink text-white font-baloo font-bold rounded-full flex items-center justify-center">SD</div>
+            <div>
+              <h4 class="font-baloo font-bold text-sm text-brandDark">Senuri de Silva</h4>
+              <p class="font-poppins text-[10px] text-slate-400 font-semibold uppercase">Parent of Preschooler</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="inline-block bg-brandCream/50 border border-brandDark/5 p-6 rounded-3xl shadow-sm w-96 flex flex-col justify-between whitespace-normal select-none">
+          <div class="space-y-4">
+            <div class="flex gap-1 text-amber-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="font-nunito italic text-slate-600 text-sm leading-relaxed">
+              "AHAVA feels like family. The emotional growth focus helped my son become so empathetic and communicative. Exceptional work!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 border-t border-slate-100 pt-4">
+            <div class="w-10 h-10 bg-brandGreen text-white font-baloo font-bold rounded-full flex items-center justify-center">MF</div>
+            <div>
+              <h4 class="font-baloo font-bold text-sm text-brandDark">Mohamed Fazal</h4>
+              <p class="font-poppins text-[10px] text-slate-400 font-semibold uppercase">Parent of Infant</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Repeated copies for infinite marquee loop -->
+        <div class="inline-block bg-brandCream/50 border border-brandDark/5 p-6 rounded-3xl shadow-sm w-96 flex flex-col justify-between whitespace-normal select-none">
+          <div class="space-y-4">
+            <div class="flex gap-1 text-amber-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="font-nunito italic text-slate-600 text-sm leading-relaxed">
+              "Sending Ariya to AHAVA was the best decision. The CCTV app makes us feel so connected, and the teachers in Narahenpita are so loving!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 border-t border-slate-100 pt-4">
+            <div class="w-10 h-10 bg-brandBlue text-white font-baloo font-bold rounded-full flex items-center justify-center">AP</div>
+            <div>
+              <h4 class="font-baloo font-bold text-sm text-brandDark">Anura Perera</h4>
+              <p class="font-poppins text-[10px] text-slate-400 font-semibold uppercase">Parent of Toddler</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="inline-block bg-brandCream/50 border border-brandDark/5 p-6 rounded-3xl shadow-sm w-96 flex flex-col justify-between whitespace-normal select-none">
+          <div class="space-y-4">
+            <div class="flex gap-1 text-amber-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="font-nunito italic text-slate-600 text-sm leading-relaxed">
+              "The program structure is stellar. My daughter learnt so much sensory art, and the safe private shuttle service is incredibly punctual."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 border-t border-slate-100 pt-4">
+            <div class="w-10 h-10 bg-brandPink text-white font-baloo font-bold rounded-full flex items-center justify-center">SD</div>
+            <div>
+              <h4 class="font-baloo font-bold text-sm text-brandDark">Senuri de Silva</h4>
+              <p class="font-poppins text-[10px] text-slate-400 font-semibold uppercase">Parent of Preschooler</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       5. ENROLLMENT BANNER (CTA)
+       ======================== -->
+  <section class="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-brandBlue">
+    <div class="wavy-divider top-0 h-12">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="w-full h-full fill-white"><path d="M0,0 C360,60 720,60 1440,0 L1440,0 L0,0 Z"/></svg>
+    </div>
+
+    <div class="max-w-5xl mx-auto relative z-10 text-center py-10">
+      <h2 class="font-baloo font-extrabold text-4xl sm:text-6xl text-white mb-6 leading-tight">
+        Let Your Child Begin Their <br>Bright Journey
+      </h2>
+      <p class="font-nunito text-lg sm:text-xl text-sky-100 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Admissions are open for our current academic year in Colombo. Register your slot for infant care, preschool, or our weekend fun camp!
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="contact.html" class="w-full sm:w-auto px-8 py-4 bg-brandPink hover:bg-brandPink/95 text-white font-poppins font-semibold text-base rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+          Enroll Today
+        </a>
+        <a href="contact.html" class="w-full sm:w-auto px-8 py-4 bg-white/20 hover:bg-white/30 text-white font-poppins font-semibold text-base rounded-full border border-white/40 backdrop-blur-sm transition-all duration-300 hover:scale-105">
+          Contact Admissions
+        </a>
+      </div>
+    </div>
+
+    <div class="wavy-divider bottom-0 h-12">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="w-full h-full fill-brandCream"><path d="M0,60 C360,0 720,0 1440,60 L1440,60 L0,60 Z"/></svg>
+    </div>
+  </section>
+
+  <!-- ========================
+       6. CREATIVE FOOTER
+       ======================== -->
+  <footer class="relative bg-brandBlue pt-24 pb-12 overflow-hidden text-white">
+    <div class="absolute top-0 left-0 w-full overflow-hidden line-height-0">
+      <svg viewBox="0 0 1440 120" class="w-full h-16 sm:h-24 fill-brandCream" preserveAspectRatio="none">
+        <path d="M0,32L80,48C160,64,320,96,480,96C640,96,800,64,960,48C1120,32,1280,32,1360,48L1440,64L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-white/20 pb-16">
+      
+      <!-- Footer Brand summary with INTEGRATED LOGO.JPG -->
+      <div class="md:col-span-5 space-y-6 flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full overflow-hidden shadow-md">
+            <img src="logo.jpg" alt="AHAVA Logo" class="w-full h-full object-cover">
+          </div>
+          <div class="text-left">
+            <span class="font-baloo font-extrabold text-2xl text-white tracking-tight leading-none">AHAVA</span>
+            <span class="font-poppins font-semibold text-[10px] tracking-wider text-sky-100 block uppercase">Child Care Centre</span>
+          </div>
+        </div>
+        <p class="font-nunito text-sm text-sky-100 leading-relaxed max-w-sm">
+          A premium, modern child care sanctuary located in Colombo, Sri Lanka, nurturing children aged 3 Months to 12 Years using interactive milestones.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brandPink text-white flex items-center justify-center transition-all duration-300 hover:scale-110">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brandPink text-white flex items-center justify-center transition-all duration-300 hover:scale-110">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="md:col-span-4 grid grid-cols-2 gap-8 text-center md:text-left">
+        <div class="space-y-4">
+          <h4 class="font-baloo font-bold text-base text-white">Explore</h4>
+          <ul class="space-y-2 text-sm text-sky-100 font-poppins">
+            <li><a href="index.html#about" class="hover:underline">Our Story</a></li>
+            <li><a href="programs.html" class="hover:underline">Programs</a></li>
+            <li><a href="programs.html#adventure" class="hover:underline">Roadmap</a></li>
+            <li><a href="index.html#trust" class="hover:underline">Safety Grid</a></li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h4 class="font-baloo font-bold text-base text-white">Admissions</h4>
+          <ul class="space-y-2 text-sm text-sky-100 font-poppins">
+            <li><a href="contact.html" class="hover:underline">Apply Today</a></li>
+            <li><a href="contact.html" class="hover:underline">Schedule Visit</a></li>
+            <li><a href="programs.html#gallery" class="hover:underline">Gallery</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Waving Mascot outline -->
+      <div class="md:col-span-3 flex flex-col items-center justify-center">
+        <div class="w-32 h-32 relative animate-float-medium">
+          <svg viewBox="0 0 100 100" class="w-full h-full fill-white stroke-sky-200 stroke-[2]">
+            <ellipse cx="50" cy="70" rx="30" ry="25" />
+            <circle cx="50" cy="40" r="22" />
+            <circle cx="34" cy="24" r="7" />
+            <circle cx="66" cy="24" r="7" />
+            <path d="M 24,65 Q 12,50 18,44" stroke="#FFF" stroke-width="8" stroke-linecap="round" fill="none" class="animate-bounce" style="animation-duration: 1.5s;" />
+            <path d="M 76,65 Q 82,75 84,70" stroke="#FFF" stroke-width="8" stroke-linecap="round" fill="none" />
+            <circle cx="44" cy="38" r="2" fill="#00AEEF" />
+            <circle cx="56" cy="38" r="2" fill="#00AEEF" />
+            <ellipse cx="50" cy="45" rx="5" ry="3" fill="#FF4FA3" />
+          </svg>
+        </div>
+        <span class="font-baloo font-bold text-xs tracking-wider text-sky-200 mt-2 block">AHAVA BEAR WAVES HI!</span>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-sky-200 font-poppins gap-4">
+      <p>&copy; 2026 AHAVA Child Care Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========================
+       GLOBAL INTERACTION SCRIPTS
+       ======================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Loader Progress Simulation
+    let progress = 0;
+    const progressInterval = setInterval(() => {
+      progress += Math.floor(Math.random() * 15) + 5;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(progressInterval);
+      }
+      const progressBar = document.getElementById('loadingProgress');
+      if (progressBar) progressBar.style.width = progress + '%';
+    }, 40);
+
+    // Fade loader out on page load
+    window.addEventListener('load', () => {
+      clearInterval(progressInterval);
+      const progressBar = document.getElementById('loadingProgress');
+      if (progressBar) progressBar.style.width = '100%';
+      
+      const loader = document.getElementById('loadingScreen');
+      if (loader) {
+        gsap.to(loader, {
+          opacity: 0,
+          duration: 0.5,
+          delay: 0.2,
+          onComplete: () => loader.remove()
+        });
+      }
+    });
+
+    // Custom Interactive Playful Cursor Trail
+    const cursor = document.getElementById('customCursor');
+    const cursorDot = document.getElementById('customCursorDot');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+      cursorDot.style.left = `${e.clientX}px`;
+      cursorDot.style.top = `${e.clientY}px`;
+
+      if (Math.random() < 0.08) {
+        const bubble = document.createElement('div');
+        bubble.className = 'cursor-bubble';
+        bubble.style.left = `${e.clientX}px`;
+        bubble.style.top = `${e.clientY}px`;
+        
+        const size = Math.random() * 15 + 8;
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        
+        const colors = ['#00AEEF', '#FF4FA3', '#9AD94B', '#FFD43B'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        bubble.style.border = `1px solid ${randomColor}`;
+        
+        document.body.appendChild(bubble);
+
+        setTimeout(() => {
+          bubble.remove();
+        }, 800);
+      }
+    });
+
+    const interactiveElements = document.querySelectorAll('a, button, input, select, textarea');
+    interactiveElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '35px';
+        cursor.style.height = '35px';
+        cursor.style.borderColor = '#9AD94B';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '20px';
+        cursor.style.height = '20px';
+        cursor.style.borderColor = '#FF4FA3';
+      });
+    });
+
+    // Sticky Navigation Scroll shadow
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.classList.add('py-2');
+        nav.querySelector('div').classList.remove('bg-white/70');
+        nav.querySelector('div').classList.add('bg-white/95', 'shadow-md');
+      } else {
+        nav.classList.remove('py-2');
+        nav.querySelector('div').classList.remove('bg-white/95', 'shadow-md');
+        nav.querySelector('div').classList.add('bg-white/70');
+      }
+    });
+
+    // Hot Air Balloon scroll progress indicator
+    window.addEventListener('scroll', () => {
+      const progressBar = document.getElementById('progressBar');
+      const progressBalloon = document.getElementById('progressBalloon');
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      
+      progressBar.style.height = scrolled + '%';
+      progressBalloon.style.top = scrolled + '%';
+    });
+
+    // Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let isMenuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('hidden');
+        setTimeout(() => {
+          mobileMenu.style.transform = 'translateY(0)';
+          mobileMenu.style.opacity = '1';
+        }, 50);
+        mobileMenuBtn.innerHTML = `<i data-lucide="x" class="w-6 h-6 text-brandDark"></i>`;
+      } else {
+        mobileMenu.style.transform = 'translateY(-10px)';
+        mobileMenu.style.opacity = '0';
+        setTimeout(() => {
+          mobileMenu.classList.add('hidden');
+        }, 300);
+        mobileMenuBtn.innerHTML = `<i data-lucide="menu" class="w-6 h-6 text-brandDark"></i>`;
+      }
+      lucide.createIcons();
+    });
+
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (isMenuOpen) {
+          mobileMenuBtn.click();
+        }
+      });
+    });
+
+    // GSAP ScrollTrigger Animations
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray('#about .relative.bg-brandCream\\/40').forEach(node => {
+      gsap.from(node, {
+        scrollTrigger: {
+          trigger: node,
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        },
+        opacity: 0,
+        x: -30,
+        duration: 0.6,
+        ease: 'power2.out'
+      });
+    });
+
+    gsap.utils.toArray('#trust .grid > div').forEach((gridItem, i) => {
+      gsap.from(gridItem, {
+        scrollTrigger: {
+          trigger: gridItem,
+          start: 'top 88%'
+        },
+        opacity: 0,
+        y: 30,
+        duration: 0.6,
+        delay: i * 0.1,
+        ease: 'power2.out'
+      });
+    });
+  </script>
+</body>
+</html>
